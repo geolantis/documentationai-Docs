@@ -1,0 +1,64 @@
+---
+title: Quickstart
+description: Get up and running with Geolantis in 20 minutes: account creation, app installation, and your first field capture.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+  You need a GNSS receiver that supports Bluetooth (NMEA output) and a device running iOS 14+ or Android 10+. Have your first georeferenced PDF plan ready.
+</Callout>
+
+## Create Your Account
+
+Visit the signup page at `https://neo.geolantis.com/signup` and enter your email and organization details. Confirm the verification email to activate your account. Log in at `https://neo.geolantis.com/login` to access the web dashboard where you can manage projects and team members.
+
+## Install the App
+
+<Steps>
+  <Step title="Download GeolantisNEO" icon="download">
+    Open the App Store or Google Play Store and search for GeolantisNEO. Install the app on your mobile device.
+
+    <Tabs>
+      <Tab title="iOS" icon="apple">
+        Tap Get on the App Store. After installation, open the app and allow location and camera permissions.
+      </Tab>
+      <Tab title="Android" icon="monitor">
+        Tap Install on Google Play. Grant the necessary permissions for GPS, storage, and camera access.
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Connect Your GNSS Receiver" icon="settings">
+    Power on your GNSS receiver and enable Bluetooth pairing mode. In the GeolantisNEO app, go to Settings and select your receiver from the list of available devices. The app will establish a connection and display real-time position accuracy.
+  </Step>
+
+  <Step title="Load Your First Plan" icon="book-open">
+    From the dashboard, tap New Project and upload a georeferenced PDF. Use automatic coordinate detection or perform a 2-point manual calibration. The plan appears overlaid on the map with sub-meter accuracy.
+  </Step>
+
+  <Step title="Capture Your First Measurement" icon="zap">
+    Tap the capture button on the map view. Select Point, Line, or Area mode. Walk or drive to your target location and tap to record. Add a photo and notes if needed. Your data syncs instantly to the cloud.
+  </Step>
+</Steps>
+
+## Verify Your Setup
+
+After capturing your first feature, open the web dashboard to confirm the data appears correctly. You should see the point, line, or area with embedded coordinates and metadata.
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="PDF Georeferencing" icon="map" href="#loading-plans">
+    Learn advanced calibration techniques for complex plans.
+  </Card>
+  <Card title="Stake-out Navigation" icon="navigation" href="#stakeout">
+    Master arrow guidance and centimeter-precision staking.
+  </Card>
+</Columns>
+
+You are now ready to replace paper plans and manual measurements with Geolantis. For troubleshooting common connection issues, expand the section below.
+
+<Expandable title="Troubleshooting GNSS Connection" default-open="false">
+  Ensure your receiver firmware is up to date. Restart Bluetooth on both devices if the connection drops. Check that the receiver outputs standard NMEA sentences.
+</Expandable>

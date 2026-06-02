@@ -1,0 +1,103 @@
+---
+title: Core Features
+description: Detailed walkthrough of Geolantis's nine main solutions for modern surveying and field documentation.
+---
+
+## Overview
+
+Geolantis simplifies field surveying by replacing paper plans, manual measurements, and disconnected workflows with a single mobile app. You get real-time GPS positioning, automated documentation, and seamless data export.
+
+<Callout kind="info">
+  All features work offline and sync automatically when you regain connectivity.
+</Callout>
+
+## Key Solutions at a Glance
+
+<Columns cols={2}>
+  <Card title="PDF Georeferencing" icon="map" href="#pdf-georeferencing">
+    Load any plan and see it positioned on the map with automatic coordinate detection.
+  </Card>
+  <Card title="Stake-out Navigation" icon="navigation" href="#stake-out-navigation">
+    Navigate to design points with centimeter precision using arrow guidance.
+  </Card>
+  <Card title="One-tap Capture" icon="target" href="#one-tap-capture">
+    Mark points, lines, and areas instantly with automatic area calculation.
+  </Card>
+  <Card title="Georeferenced Photos" icon="camera" href="#georeferenced-photos">
+    Capture photos with embedded coordinates, compass heading, and timestamps.
+  </Card>
+</Columns>
+
+## PDF Georeferencing
+
+Load your existing PDF plans and Geolantis automatically detects coordinates or lets you calibrate manually with two points. You see your live GPS position overlaid on the plan at sub-meter accuracy.
+
+<Steps>
+  <Step title="Import PDF" icon="upload">
+    Upload your plan from email, cloud storage, or local files.
+  </Step>
+  <Step title="Calibrate" icon="crosshair">
+    Let automatic detection run or tap two known points for manual alignment.
+  </Step>
+  <Step title="Work in Field" icon="map-pin">
+    Walk the site and see your exact position on the georeferenced plan.
+  </Step>
+</Steps>
+
+## Stake-out Navigation
+
+Navigate directly to design points with centimeter-level precision. The app works with any GNSS receiver and provides clear arrow guidance plus distance countdown.
+
+## One-tap Capture
+
+Replace measuring wheels and paper sketches. Tap to record points, lines, or areas. The app calculates area automatically and lets you attach photos and notes on the spot.
+
+## Georeferenced Photos
+
+Every photo includes precise coordinates, compass direction, and timestamp. This creates instant, court-admissible proof of work and site conditions.
+
+## Cloud Sync and Exports
+
+Your data syncs securely to the cloud. Export directly to CAD and GIS formats for downstream processing.
+
+<Tabs>
+  <Tab title="DXF" icon="file">
+    Export layers with full geometry and attributes for AutoCAD workflows.
+  </Tab>
+  <Tab title="Shapefile" icon="layers">
+    Generate .shp, .shx, and .dbf files compatible with QGIS and ArcGIS.
+  </Tab>
+  <Tab title="GeoJSON" icon="code">
+    Use lightweight JSON format for web mapping and custom applications.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="cURL,Python">
+```bash
+curl -X POST https://api.geolantis.com/v1/projects/export \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"project_id": "proj_123", "format": "dxf"}'
+```
+```python
+import requests
+
+response = requests.post(
+    "https://api.geolantis.com/v1/projects/export",
+    headers={"Authorization": "Bearer YOUR_API_KEY"},
+    json={"project_id": "proj_123", "format": "dxf"}
+)
+print(response.json())
+```
+</CodeGroup>
+
+## Cadastral Layers
+
+Enable official cadastral overlays to see parcel boundaries, ownership data, and survey markers directly in the app. This helps you avoid boundary disputes and stay compliant with local regulations.
+
+<Expandable title="Advanced: Custom layer configuration" default-open="false">
+  You can upload your own cadastral datasets in supported formats. Contact support to enable private layer hosting for your organization.
+</Expandable>
+
+## Next Steps
+
+Ready to start measuring? Follow the quickstart guide to set up your first project in under 20 minutes.

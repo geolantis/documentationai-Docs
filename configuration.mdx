@@ -1,0 +1,96 @@
+---
+title: Configuration
+description: Customize app settings, coordinate systems, sync preferences, and integration options for your workflow.
+---
+
+## Overview
+
+Geolantis lets you tailor every aspect of the app to match your surveying projects. You configure coordinate systems, GNSS hardware, offline behavior, team access, and export templates directly from the settings panel.
+
+<Callout kind="info">
+  Always verify coordinate system settings before starting a new project to avoid positioning errors.
+</Callout>
+
+## Coordinate Systems and Units
+
+You set your preferred coordinate reference system and measurement units in the Project Settings menu.
+
+<Steps>
+  <Step title="Open settings" icon="settings">
+    Navigate to Project Settings from the main menu.
+  </Step>
+  <Step title="Select CRS" icon="map">
+    Choose from EPSG:4326, EPSG:3857, or local state plane systems.
+  </Step>
+  <Step title="Set units" icon="ruler">
+    Switch between metric and imperial measurements.
+  </Step>
+</Steps>
+
+## GNSS Receiver Connections
+
+Connect your external GNSS device for centimeter-level accuracy.
+
+<Tabs>
+  <Tab title="Bluetooth" icon="bluetooth">
+    Pair your receiver using the Bluetooth menu. The app automatically detects supported devices such as Trimble R12 and Emlid Reach RS2.
+  </Tab>
+  <Tab title="Serial" icon="cable">
+    Use a USB serial connection for older hardware. Enable NMEA output at 115200 baud.
+  </Tab>
+</Tabs>
+
+## Offline Mode and Sync
+
+You control when data syncs to the cloud to conserve battery and data usage.
+
+```json
+{
+  "offline": {
+    "enabled": true,
+    "syncInterval": 30,
+    "wifiOnly": true
+  }
+}
+```
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "sync": {
+    "schedule": "every-30-min",
+    "retryAttempts": 3
+  }
+}
+```
+```yaml
+sync:
+  schedule: every-30-min
+  retryAttempts: 3
+```
+</CodeGroup>
+
+## Team Permissions and Cloud Projects
+
+Invite team members and assign role-based access to shared projects.
+
+<Columns cols={2}>
+  <Card title="Admin" icon="shield" href="#admin">
+    Full control over projects, members, and billing.
+  </Card>
+  <Card title="Editor" icon="edit" href="#editor">
+    Can capture and modify field data.
+  </Card>
+</Columns>
+
+## Export Formats and Templates
+
+Customize how measurements and reports are exported.
+
+<Expandable title="Available export formats" default-open="false">
+  Supported formats include CSV, DXF, GeoJSON, and PDF reports with your company logo.
+</Expandable>
+
+<Callout kind="tip">
+  Test your export templates on a small project before rolling them out to the entire team.
+</Callout>
